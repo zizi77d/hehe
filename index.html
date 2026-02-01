@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Adam 💗</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink: #ff4d6d;
+    --dark-pink: #c9184a;
+    --glass: rgba(255, 255, 255, 0.2);
+  }
+
+  * { box-sizing: border-box; font-family: 'Press Start 2P', cursive; }
+  
+  body {
+    margin: 0; min-height: 100vh; overflow: hidden;
+    background: #0a0a0a;
+    display: flex; justify-content: center; align-items: center;
+    perspective: 1000px;
+  }
+
+  /* ✨ ANIMASI BACKGROUND NEBULA & BINTANG */
+  #canvas-container {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: radial-gradient(circle at center, #4a0e2e 0%, #000 100%);
+    z-index: -1;
+  }
+
+  .shooting-star {
+    position: absolute; width: 150px; height: 2px;
+    background: linear-gradient(90deg, #fff, transparent);
+    animation: shoot 3s linear infinite; opacity: 0;
+  }
+  @keyframes shoot {
+    0% { transform: translateX(-200px) translateY(0) rotate(35deg); opacity: 1; }
+    100% { transform: translateX(120vw) translateY(100vh) rotate(35deg); opacity: 0; }
+  }
+
+  /* 💎 FLOATING GLASS CARD */
+  .container {
+    position: relative;
+    background: rgba(20, 20, 20, 0.8);
+    border: 3px solid var(--pink);
+    border-radius: 30px; padding: 40px 20px;
+    max-width: 450px; width: 90%;
+    text-align: center; z-index: 10;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 30px rgba(255, 77, 109, 0.3);
+    animation: floatCard 4s ease-in-out infinite;
+  }
+  @keyframes floatCard { 0%, 100% { transform: translateY(0) rotateX(5deg); } 50% { transform: translateY(-15px) rotateX(-2deg); } }
+
+  .cat-stage {
+    height: 120px; display: flex; align-items: center; justify-content: center;
+    font-size: 80px; filter: drop-shadow(0 0 10px var(--pink));
+  }
+
+  .text-box {
+    margin-top: 20px; min-height: 120px; color: #fff;
+    font-size: 12px; line-height: 2; text-shadow: 2px 2px #000;
+  }
+
+  /* 👓 3D PIXEL BOY (Lebih bervolume) */
+  .pixel-boy {
+    position: fixed; bottom: 40px; right: 50px;
+    width: 80px; height: 100px; z-index: 20;
+  }
+  .head {
+    width: 60px; height: 55px; background: #ffdbac;
+    border: 4px solid #000; border-radius: 10px; position: relative;
+    box-shadow: inset -6px -6px rgba(0,0,0,0.1); /* Effect bayangan */
+  }
+  .hair-3d {
+    position: absolute; top: -15px; left: -5px;
+    width: 70px; height: 25px; background: #3d2524;
+    border: 4px solid #000; border-radius: 8px;
+  }
+  .glasses-3d {
+    position: absolute; top: 18px; left: -5px; width: 70px;
+    display: flex; justify-content: space-around;
+  }
+  .lens { 
+    width: 22px; height: 18px; border: 4px solid #000; 
+    background: rgba(135, 206, 235, 0.4); box-shadow: 2px 2px 0 #fff;
+  }
+  .body-pixel {
+    width: 50px; height: 40px; background: #2b5797;
+    margin-left: 5px; border: 4px solid #000; border-top: none;
+    border-radius: 0 0 10px 10px;
+  }
+
+  /* 🔘 BUTTONS */
+  button {
+    background: var(--pink); color: #fff; border: none;
+    padding: 15px 25px; font-size: 10px; cursor: pointer;
+    border-radius: 10px; box-shadow: 0 5px 0 var(--dark-pink);
+    transition: 0.1s; margin: 10px;
+  }
+  button:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--dark-pink); }
+  .no { background: #555; box-shadow: 0 5px 0 #333; }
+
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<div style="position: absolute; left: -9999px;">
+  <iframe width="1" height="1" src="https://www.youtube.com/embed/s6TtwR2z9as?autoplay=1" frameborder="0" allow="autoplay"></iframe>
+</div>
+
+<div id="canvas-container"></div>
+
+<div class="container" id="mainCard">
+  <div id="cat" class="cat-stage">🐱😊</div>
+  <div id="text" class="text-box">Klik Tombol di Bawah Untuk Memulai...</div>
+  
+  <div id="controls">
+    <button id="nextBtn" onclick="nextSlide()">START ✨</button>
+  </div>
+
+  <div id="finalBtns" class="hidden">
+    <button class="yes" onclick="yesClick()">YES 💖</button>
+    <button class="no" id="noBtn" onmouseover="moveNo()">NO ❌</button>
+  </div>
+</div>
+
+<div class="pixel-boy">
+  <div class="hair-3d"></div>
+  <div class="head">
+    <div class="glasses-3d">
+      <div class="lens"></div>
+      <div class="lens"></div>
+    </div>
+  </div>
+  <div class="body-pixel"></div>
+</div>
+
+<script>
+/* BINTANG JATUH & PARTIKEL */
+function createStars() {
+  const container = document.getElementById('canvas-container');
+  for(let i=0; i<30; i++) {
+    const star = document.createElement('div');
+    star.className = 'shooting-star';
+    star.style.left = Math.random() * 100 + 'vw';
+    star.style.top = Math.random() * 100 + 'vh';
+    star.style.animationDelay = Math.random() * 5 + 's';
+    container.appendChild(star);
+  }
+}
+createStars();
+
+const slides = [
+  {cat:'🐱😊', text:'Hey baby…\nI’m really glad you came into my life.', color: '#ffb6c1'},
+  {cat:'🐱🌸', text:'You showed up at the right time.\nJust being you.', color: '#ff69b4'},
+  {cat:'🐱🎮', text:'I love how you’re a gamer,\nbut still soft inside.', color: '#4dabff'},
+  {cat:'🐱✨', text:'Please always love yourself first.\nI mean it.', color: '#ffd700'},
+  {cat:'🐱💗', text:'So baby…\nWill you be my Valentine partner?', color: '#ff4d6d'}
+];
+
+let i = -1;
+const catEl = document.getElementById('cat');
+const textEl = document.getElementById('text');
+const nextBtn = document.getElementById('nextBtn');
+const finalBtns = document.getElementById('finalBtns');
+const card = document.getElementById('mainCard');
+
+function nextSlide() {
+  i++;
+  if(i === 0) nextBtn.textContent = "NEXT ➡️";
+  
+  // Animasi Keluar
+  card.style.transform = "scale(0.8) rotateY(20deg)";
+  card.style.opacity = "0";
+
+  setTimeout(() => {
+    if(i < slides.length) {
+      catEl.textContent = slides[i].cat;
+      textEl.textContent = slides[i].text;
+      card.style.borderColor = slides[i].color;
+      
+      // Animasi Masuk
+      card.style.transform = "scale(1) rotateY(0deg)";
+      card.style.opacity = "1";
+    }
+
+    if(i === slides.length - 1) {
+      document.getElementById('controls').classList.add('hidden');
+      finalBtns.classList.remove('hidden');
+      finalBtns.style.display = 'flex';
+    }
+  }, 400);
+}
+
+function moveNo() {
+  const b = document.getElementById('noBtn');
+  b.style.position = 'fixed';
+  b.style.left = Math.random() * 80 + 'vw';
+  b.style.top = Math.random() * 80 + 'vh';
+}
+
+function yesClick() {
+  catEl.textContent = '🐱🎉';
+  textEl.innerHTML = "<span style='color:#ff4d6d'>Yay 💗 Happy Valentine, Adam!</span><br><small>Baby you're all that I want...</small>";
+  finalBtns.classList.add('hidden');
+  
+  // Efek konfeti sederhana
+  for(let j=0; j<20; j++) {
+    setTimeout(createHeart, j*100);
+  }
+}
+
+function createHeart() {
+  const h = document.createElement('div');
+  h.innerHTML = '💖';
+  h.style.position = 'fixed';
+  h.style.left = Math.random() * 100 + 'vw';
+  h.style.top = '100vh';
+  h.style.fontSize = '24px';
+  h.style.transition = '4s linear';
+  document.body.appendChild(h);
+  setTimeout(() => {
+    h.style.top = '-10vh';
+    h.style.opacity = '0';
+  }, 100);
+  setTimeout(() => h.remove(), 4000);
+}
+</script>
+</body>
+</html>
